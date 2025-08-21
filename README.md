@@ -29,6 +29,25 @@ Transform **natural language into optimized SQL queries** with AI-driven intelli
 
 ---
 
+## Screenshots of Work
+
+### UI
+
+<div align="center">
+  <img src="results/ui.png" alt="Application Screenshot" width="700" height="auto">
+</div>
+
+### Query Generation
+
+<div align="center">
+  <img src="results/r1.png" alt="Application Screenshot" width="700" height="auto">
+</div>
+
+### Query Execution
+
+<div align="center">
+  <img src="results/r2.png" alt="Application Screenshot" width="700" height="auto">
+</div>
 
 ## 🚀 Quick Start
 
@@ -72,11 +91,14 @@ OPENAI_API_KEY=your_openai_api_key_here
 ### 3️⃣ Launch Application
 
 ```bash
-# Start the FastAPI backend
-uvicorn app:app --reload
+# 1. Install updated requirements
+pip install -r requirements.txt
 
-# In a new terminal, start the Streamlit UI
-streamlit run ui.py
+# 2. Start FastAPI (Terminal 1)
+python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
+
+# 3. Start Streamlit (Terminal 2)
+python -m streamlit run ui.py
 ```
 
 ### 4️⃣ Access the Application
@@ -96,7 +118,6 @@ streamlit run ui.py
 ✅ "List products that are running low on inventory"
 ✅ "Get monthly revenue trends for this year"
 ```
-
 
 ## 📁 Project Structure
 

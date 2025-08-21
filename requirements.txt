@@ -13,6 +13,7 @@ sentence-transformers
 fastapi
 uvicorn
 pydantic
+streamlit
 
 # Database Drivers
 sqlalchemy
@@ -25,8 +26,8 @@ snowflake-connector-python
 tqdm
 python-dotenv      # Environment Variables
 loguru            # Logging
+requests          # For API calls
+sqlparse          # SQL parsing
 
 # Testing
 pytest
-
-# pip install sqlparse

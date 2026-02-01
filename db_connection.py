@@ -2,23 +2,19 @@ import os
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
-# Database credentials
+# Database credentials from environment
 MYSQL_HOST = os.getenv("MYSQL_HOST")
 MYSQL_USER = os.getenv("MYSQL_USER")
 MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD")
 MYSQL_DATABASE = os.getenv("MYSQL_DATABASE")
 MYSQL_PORT = os.getenv("MYSQL_PORT", "3306")
 
-# Create MySQL connection URL
 DATABASE_URL = f"mysql+mysqlconnector://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DATABASE}"
 
-# Create SQLAlchemy engine
 engine = create_engine(DATABASE_URL, echo=True)
 
-# Function to test connection
 def test_connection():
     try:
         with engine.connect() as connection:
@@ -28,6 +24,7 @@ def test_connection():
         print(f"Error connecting to MySQL: {e}")
 
 def get_schema():
+    """Fetches all tables and columns from the database."""
     query = """
     SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE 
     FROM INFORMATION_SCHEMA.COLUMNS 
@@ -45,7 +42,5 @@ def get_schema():
 
     return schema_dict
 
-
-# Run connection test
 if __name__ == "__main__":
     test_connection()

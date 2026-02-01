@@ -1,154 +1,118 @@
-# 🧠 NaturalQuery: AI-Powered SQL Generator
+# NL2SQL: AI-Powered SQL Generator
 
-Transform **natural language into optimized SQL queries** with AI-driven intelligence. NaturalQuery combines the power of **GPT-4**, **FastAPI**, and **Streamlit** to make database querying accessible to everyone.
+Transform natural language into optimized SQL queries with AI. NL2SQL combines Google Gemini, FastAPI, and Streamlit to make database querying accessible.
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com)
-[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4-orange.svg)](https://openai.com)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0+-blue.svg)](https://mysql.com)
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)
+![Gemini](https://img.shields.io/badge/Google-Gemini-orange.svg)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+-blue.svg)
 
 ---
 
-## 🎯 What NaturalQuery Does
+## What NL2SQL Does
 
-**Input:** _"Show me all customers who purchased more than $1000 worth of products last month"_
+**Input:** "Show me the top 10 highest rated movies"
 
 **Output:** Optimized SQL query + execution results + performance recommendations
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-🤖 **AI-Powered Translation** - Convert plain English to optimized SQL using GPT-4  
-⚡ **Smart Query Execution** - Run queries safely with built-in validation  
-🔍 **Performance Analysis** - Get execution plans and indexing recommendations  
-🎨 **Interactive Web UI** - User-friendly Streamlit interface  
-🚀 **REST API Ready** - FastAPI backend for integration  
-📊 **Multi-Database Support** - MySQL, PostgreSQL, SQL Server ready  
-🛡️ **Query Validation** - Syntax checking before execution
+- **AI-Powered Translation** - Convert plain English to optimized SQL using Google Gemini  
+- **Smart Query Execution** - Run queries safely with built-in validation  
+- **Performance Analysis** - Get execution plans and indexing recommendations  
+- **Interactive Web UI** - User-friendly Streamlit interface  
+- **REST API Ready** - FastAPI backend for integration  
+- **Query Validation** - Syntax checking before execution
 
 ---
 
-## Screenshots of Work
-
-### UI
-
-<div align="center">
-  <img src="results/ui.png" alt="Application Screenshot" width="700" height="auto">
-</div>
-
-### Query Generation
-
-<div align="center">
-  <img src="results/r1.png" alt="Application Screenshot" width="700" height="auto">
-</div>
-
-### Query Execution
-
-<div align="center">
-  <img src="results/r2.png" alt="Application Screenshot" width="700" height="auto">
-</div>
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
 - Python 3.8+
 - MySQL 8.0+
-- OpenAI API Key
+- Google Gemini API Key
 
-### 1️⃣ Installation
+### Installation
 
 ```bash
-git clone https://github.com/yourusername/naturalquery.git
-cd naturalquery
+git clone https://github.com/AdityaM24/NL2SQL.git
+cd NL2SQL
 
-# Create virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/macOS
-# venv\Scripts\activate   # Windows
 
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2️⃣ Configuration
+### Configuration
 
-Create a `.env` file in the project root:
+Create a `.env` file:
 
 ```env
-# Database Configuration
 MYSQL_HOST=localhost
 MYSQL_USER=root
 MYSQL_PASSWORD=your_password
 MYSQL_DATABASE=your_database
 MYSQL_PORT=3306
 
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-### 3️⃣ Launch Application
+### Launch Application
 
 ```bash
-# 1. Install updated requirements
-pip install -r requirements.txt
+# Terminal 1 - Start API server
+python -m uvicorn api_server:app --reload --host 127.0.0.1 --port 8000
 
-# 2. Start FastAPI (Terminal 1)
-python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
-
-# 3. Start Streamlit (Terminal 2)
-python -m streamlit run ui.py
+# Terminal 2 - Start Streamlit UI
+python -m streamlit run streamlit_app.py
 ```
 
-### 4️⃣ Access the Application
+### Access
 
 - **Web Interface:** http://localhost:8501
 - **API Documentation:** http://localhost:8000/docs
 
 ---
 
-## 💡 Usage Examples
-
-### Natural Language Queries
+## Usage Examples
 
 ```
-✅ "Find all orders placed in the last 30 days"
-✅ "Show me the top 5 customers by total purchase amount"
-✅ "List products that are running low on inventory"
-✅ "Get monthly revenue trends for this year"
+"Show me the top 10 highest rated movies"
+"Find movies released after 2020 with rating above 8"
+"List all movies with more than 10000 votes"
+"Which movie has the highest popularity score?"
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-naturalquery/
-├── app.py                 # FastAPI application
-├── query_generator.py     # Core AI logic
-├── database.py           # Database connection & schema
-├── ui.py                 # Streamlit interface
-├── requirements.txt      # Python dependencies
-├── .env.example         # Environment template
-├── .gitignore           # Git ignore rules
-└── README.md            # This file
+NL2SQL/
+├── api_server.py          # FastAPI application
+├── sql_generator.py       # Core AI logic (Gemini)
+├── db_connection.py       # Database connection
+├── streamlit_app.py       # Streamlit interface
+├── requirements.txt       # Python dependencies
+├── .env                   # Environment config
+└── README.md
 ```
 
 ---
 
-## 🔧 Configuration Options
+## Author
 
-### Database Support
+**Aditya Mahale**
 
-- **MySQL** (default)
-- **PostgreSQL**
-- **SQL Server**
-- **Snowflake**
-
-### AI Models
-
-- **GPT-4** (recommended)
-- **GPT-3.5-turbo** (faster, cost-effective)
+- Email: adityamahale76@gmail.com
+- LinkedIn: [linkedin.com/in/adityam24](https://www.linkedin.com/in/adityam24/)
+- GitHub: [github.com/AdityaM24](https://github.com/AdityaM24)
 
 ---
 
-**Made with ❤️ by Ovi**
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.

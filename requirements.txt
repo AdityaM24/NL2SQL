@@ -1,33 +1,10 @@
-# AI Frameworks
-langchain
-llama-index
-crewai
-chromadb
-
-# LLMs & Embeddings
-openai
-transformers
-sentence-transformers
-
-# Backend & API
-fastapi
-uvicorn
-pydantic
-streamlit
-
-# Database Drivers
-sqlalchemy
-psycopg2-binary   # PostgreSQL
-pyodbc            # SQL Server
-mysql-connector-python
-snowflake-connector-python
-
-# Additional Tools
-tqdm
-python-dotenv      # Environment Variables
-loguru            # Logging
-requests          # For API calls
-sqlparse          # SQL parsing
-
-# Testing
-pytest
+fastapi>=0.100.0
+uvicorn>=0.23.0
+sqlalchemy>=2.0.0
+mysql-connector-python>=8.0.0
+python-dotenv>=1.0.0
+google-generativeai>=0.3.0
+sqlparse>=0.4.0
+streamlit>=1.28.0
+pandas>=2.0.0
+requests>=2.31.0

@@ -1,8 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from query_generator import generate_sql_query, execute_query
+from sql_generator import generate_sql_query, execute_query
 
-# Initialize FastAPI app
 app = FastAPI()
 
 class QueryRequest(BaseModel):
@@ -26,7 +25,6 @@ async def execute_sql(request: QueryRequest):
         if results is None:
             raise HTTPException(status_code=500, detail="Error executing query")
         
-        # Ensure proper JSON serialization
         serialized_results = [dict(row._mapping) for row in results["results"]]
         
         return {
@@ -37,7 +35,6 @@ async def execute_sql(request: QueryRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Run the FastAPI app
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000, reload=True)

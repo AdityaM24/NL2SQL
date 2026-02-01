@@ -1,30 +1,25 @@
 import os
-import openai
+import google.generativeai as genai
 import sqlparse
 import re
 from dotenv import load_dotenv
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from database import engine, get_schema
+from db_connection import engine, get_schema
 
-# Load environment variables
 load_dotenv()
 
-# OpenAI API Key
-openai.api_key = os.getenv("OPENAI_API_KEY")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel('gemini-2.0-flash')
 
 def clean_sql_output(response_text):
-    """Removes markdown formatting and extracts the raw SQL query."""
-    # Remove Markdown code block formatting (```sql ... ```)
+    """Removes markdown formatting and extracts raw SQL query."""
     clean_query = re.sub(r"```sql\n(.*?)\n```", r"\1", response_text, flags=re.DOTALL)
-
-    # Extract only valid SQL (handles AI explanations)
     sql_match = re.search(r"SELECT .*?;", clean_query, re.DOTALL | re.IGNORECASE)
-
     return sql_match.group(0) if sql_match else clean_query.strip()
 
 def validate_sql_query(sql_query):
-    """Validates the SQL query syntax before execution."""
+    """Validates SQL query syntax before execution."""
     try:
         parsed = sqlparse.parse(sql_query)
         if not parsed:
@@ -34,9 +29,8 @@ def validate_sql_query(sql_query):
         return False, str(e)
 
 def generate_sql_query(nl_query):
-    """Converts natural language query to an optimized SQL query."""
+    """Converts natural language query to optimized SQL using Gemini."""
     schema = get_schema()
-
     schema_text = "\n".join([f"{table}: {', '.join(columns)}" for table, columns in schema.items()])
 
     prompt = f"""
@@ -46,6 +40,7 @@ def generate_sql_query(nl_query):
     - Use of efficient JOINS instead of nested queries.
     - Use GROUP BY when aggregations are needed.
     - Ensure SQL is valid and optimized for execution.
+    - Return ONLY the SQL query, no explanations.
 
     Database Schema:
     {schema_text}
@@ -56,16 +51,8 @@ def generate_sql_query(nl_query):
     """
 
     try:
-        response = openai.chat.completions.create(
-            model="gpt-4",
-            messages=[
-                {"role": "system", "content": "You are a SQL optimization expert."},
-                {"role": "user", "content": prompt}
-            ]
-        )
-        raw_sql_query = response.choices[0].message.content.strip()
-
-        # Clean the response to extract only the SQL query
+        response = model.generate_content(prompt)
+        raw_sql_query = response.text.strip()
         clean_query = clean_sql_output(raw_sql_query)
         return clean_query
 
@@ -97,14 +84,11 @@ def execute_query(sql_query):
         return None
 
     try:
-        # Open a separate connection for query execution
         with engine.connect() as connection:
             result = connection.execute(text(sql_query))
             fetched_results = result.fetchall()
 
-        # Open a new connection for query optimization (avoid "commands out of sync" issue)
         index_suggestion = suggest_index(sql_query)
-
         return {"results": fetched_results, "optimization_tips": index_suggestion}
     except SQLAlchemyError as e:
         print(f"Database Execution Error: {str(e)}")
@@ -116,7 +100,6 @@ if __name__ == "__main__":
 
     if sql_query:
         print(f"\nGenerated SQL Query:\n{sql_query}")
-
         execution_results = execute_query(sql_query)
         if execution_results:
             print("\nQuery Results:")
